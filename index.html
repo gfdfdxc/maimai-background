@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>maimai V 版本展示模板</title>
+  <link rel="stylesheet" href="assets/maimai-decoration-bg.css">
+  <style>
+    :root {
+      --page-w: 1920px;
+      --page-h: 1080px;
+      --ink: #2f4867;
+      --blue: #2e6094;
+      --muted: #5e7e9e;
+      --pink: #e85b9f;
+      --cyan: #38c6eb;
+      --page-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #45c7e3;
+      font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
+      letter-spacing: 0;
+    }
+
+    body {
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .maiDecorationBg {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: var(--page-w);
+      height: var(--page-h);
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(var(--page-scale));
+      transform-origin: center center;
+    }
+
+    .page {
+      position: relative;
+      width: var(--page-w);
+      height: var(--page-h);
+      overflow: hidden;
+      color: var(--ink);
+      z-index: 1;
+      transform-origin: center center;
+      transform: scale(var(--page-scale));
+    }
+
+    .page::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, 0) 38%);
+      pointer-events: none;
+    }
+
+    .topbar {
+      position: absolute;
+      top: 46px;
+      left: 84px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      z-index: 2;
+    }
+
+    .version-badge {
+      min-width: 326px;
+      height: 58px;
+      padding: 0 24px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 36px;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--cyan), #ff8fc9);
+      border: 3px solid rgba(255, 255, 255, .62);
+      box-shadow: 0 10px 22px rgba(74, 160, 205, .22);
+      text-shadow: 0 2px 10px rgba(49, 103, 156, .3);
+      white-space: nowrap;
+    }
+
+    .mode-badge {
+      width: 310px;
+      height: 49px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue);
+      font-size: 28px;
+      font-weight: 900;
+      background: rgba(255, 255, 255, .68);
+      border: 2px solid rgba(255, 255, 255, .86);
+      box-shadow: 0 8px 18px rgba(64, 128, 190, .12);
+      white-space: nowrap;
+    }
+
+    .prompt-card {
+      position: absolute;
+      left: 130px;
+      top: 116px;
+      width: 1660px;
+      height: 224px;
+      border-radius: 32px;
+      padding: 28px 68px 26px 68px;
+      background: rgba(255, 255, 255, .76);
+      border: 3px solid rgba(255, 255, 255, .9);
+      box-shadow: 0 24px 58px rgba(77, 118, 181, .16), inset 0 0 0 1px rgba(115, 220, 255, .3);
+      backdrop-filter: blur(10px);
+      z-index: 2;
+    }
+
+    .prompt-card::before {
+      content: "";
+      position: absolute;
+      left: 28px;
+      top: 28px;
+      bottom: 28px;
+      width: 8px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #39c9f0, #ff91c9);
+    }
+
+    .prompt-title {
+      margin: 0;
+      color: var(--blue);
+      font-size: 48px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .prompt-text {
+      margin-top: 12px;
+      width: 1528px;
+      color: var(--ink);
+      font-size: 36px;
+      line-height: 1.28;
+      font-weight: 900;
+      word-break: break-word;
+    }
+
+    .video-frame {
+      position: absolute;
+      left: 354px;
+      top: 350px;
+      width: 1212px;
+      height: 690px;
+      border-radius: 36px;
+      padding: 18px;
+      background: linear-gradient(115deg, rgba(55, 200, 238, .96), rgba(255, 143, 201, .94));
+      border: 6px solid rgba(255, 255, 255, .58);
+      box-shadow: 0 28px 70px rgba(86, 118, 181, .24);
+      z-index: 2;
+    }
+
+    .video-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 27px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, .77);
+      border: 4px solid rgba(255, 255, 255, .92);
+    }
+
+    .video-slot {
+      position: absolute;
+      left: 27px;
+      top: 21px;
+      width: 1104px;
+      height: 621px;
+      border-radius: 20px;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(64, 200, 239, .18), rgba(255, 143, 201, .16)),
+        rgba(255, 255, 255, .42);
+    }
+
+    .media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 0;
+      display: block;
+    }
+
+    .safe-area {
+      position: absolute;
+      left: 68px;
+      top: 67px;
+      width: 1022px;
+      height: 528px;
+      border-radius: 18px;
+      border: 4px dashed rgba(60, 126, 183, .42);
+      pointer-events: none;
+    }
+
+    .corner {
+      position: absolute;
+      width: 46px;
+      height: 46px;
+      border-color: rgba(236, 111, 168, .8);
+      pointer-events: none;
+    }
+
+    .corner.tl {
+      left: 24px;
+      top: 24px;
+      border-left: 7px solid;
+      border-top: 7px solid;
+    }
+
+    .corner.tr {
+      right: 24px;
+      top: 24px;
+      border-right: 7px solid;
+      border-top: 7px solid;
+    }
+
+    .corner.bl {
+      left: 24px;
+      bottom: 24px;
+      border-left: 7px solid;
+      border-bottom: 7px solid;
+    }
+
+    .corner.br {
+      right: 24px;
+      bottom: 24px;
+      border-right: 7px solid;
+      border-bottom: 7px solid;
+    }
+
+    .placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--blue);
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .placeholder-main {
+      font-size: 44px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .placeholder-sub {
+      color: var(--muted);
+      font-size: 25px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .step-strip {
+      position: absolute;
+      left: 184px;
+      bottom: 25px;
+      width: 790px;
+      height: 38px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue);
+      font-size: 26px;
+      font-weight: 900;
+      background: rgba(255, 255, 255, .72);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    [contenteditable="true"]:focus {
+      outline: 3px solid rgba(64, 200, 239, .6);
+      outline-offset: 4px;
+      border-radius: 8px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="maiDecorationBg" aria-hidden="true">
+    <div class="shines-layer">
+      <div class="shines">
+        <div class="shine diamond-pink"></div>
+        <div class="shine diamond-yellow"></div>
+        <div class="shine diamond-white"></div>
+        <div class="shine star-white"></div>
+        <div class="shine star-yellow-left"></div>
+        <div class="shine star-yellow-right"></div>
+      </div>
+    </div>
+    <div class="background-layer">
+      <div class="pattern-layer"></div>
+      <div class="decoration-container">
+        <div class="auroras">
+          <div class="aurora aurora-front"></div>
+          <div class="aurora aurora-back"></div>
+        </div>
+        <div class="clouds">
+          <div class="cloud front-left"></div>
+          <div class="cloud front-right"></div>
+          <div class="cloud front-center"></div>
+          <div class="cloud back-left"></div>
+          <div class="cloud back-right"></div>
+          <div class="cloud back-center"></div>
+        </div>
+        <div class="moon"></div>
+      </div>
+      <div class="shooting-stars">
+        <div class="shooting-star shooting-star1">
+          <div class="shooting-star-inner">
+            <div class="shooting-star-tail green"></div>
+            <div class="shooting-star-head green"></div>
+          </div>
+        </div>
+        <div class="shooting-star shooting-star2">
+          <div class="shooting-star-inner">
+            <div class="shooting-star-tail"></div>
+            <div class="shooting-star-head"></div>
+          </div>
+        </div>
+        <div class="shooting-star shooting-star3">
+          <div class="shooting-star-inner">
+            <div class="shooting-star-tail pink"></div>
+            <div class="shooting-star-head pink"></div>
+          </div>
+        </div>
+        <div class="shooting-star shooting-star4">
+          <div class="shooting-star-inner">
+            <div class="shooting-star-tail green"></div>
+            <div class="shooting-star-head green"></div>
+          </div>
+        </div>
+        <div class="shooting-star shooting-star5">
+          <div class="shooting-star-inner">
+            <div class="shooting-star-tail pink"></div>
+            <div class="shooting-star-head pink"></div>
+          </div>
+        </div>
+        <div class="shooting-star shooting-star6">
+          <div class="shooting-star-inner">
+            <div class="shooting-star-tail"></div>
+            <div class="shooting-star-head"></div>
+          </div>
+        </div>
+        <div class="shooting-star shooting-star7">
+          <div class="shooting-star-inner">
+            <div class="shooting-star-tail"></div>
+            <div class="shooting-star-head"></div>
+          </div>
+        </div>
+      </div>
+      <div class="rainbow"></div>
+      <div class="rainbow-bottom"></div>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+
+    const fitPage = () => {
+      const forcedScale = Number(params.get("scale") || params.get("exportScale"));
+      const scale = Number.isFinite(forcedScale) && forcedScale > 0
+        ? forcedScale
+        : Math.min(window.innerWidth / 1920, window.innerHeight / 1080, 1);
+      document.documentElement.style.setProperty("--page-scale", scale.toString());
+    };
+
+    fitPage();
+    window.addEventListener("resize", fitPage);
+
+    const setText = (id, value) => {
+      if (!value) return;
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    };
+
+    setText("version", params.get("version"));
+    setText("prompt", params.get("prompt"));
+
+    const media = params.get("media");
+    if (media) {
+      const slot = document.getElementById("mediaSlot");
+      const placeholder = document.getElementById("placeholder");
+      const isVideo = /\.(mp4|webm|mov)(\?|$)/i.test(media);
+      const mediaEl = document.createElement(isVideo ? "video" : "img");
+
+      mediaEl.className = "media";
+      mediaEl.src = media;
+      if (isVideo) {
+        mediaEl.autoplay = true;
+        mediaEl.muted = true;
+        mediaEl.loop = true;
+        mediaEl.playsInline = true;
+      } else {
+        mediaEl.alt = "";
+      }
+
+      placeholder.hidden = true;
+      slot.appendChild(mediaEl);
+    }
+  </script>
+</body>
+</html>
